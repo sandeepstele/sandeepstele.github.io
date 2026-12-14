@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sandeep Satheesh</title>
+  <meta name="description" content="Sandeep Satheesh, Master of Computer Science student at UIUC. ML and LLM systems, evaluation, and backend engineering.">
+  <meta property="og:title" content="Sandeep Satheesh">
+  <meta property="og:description" content="MCS student at UIUC. ML and LLM systems, evaluation, and backend engineering.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="home" href="#top">Sandeep Satheesh</a>
+    <div class="sections">
+      <a href="#experience">Experience</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#coursework">Coursework</a>
+      <a href="#skills">Skills</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <header>
+    <h1>Sandeep Satheesh</h1>
+    <p class="lede">I'm a Master of Computer Science student at the University of Illinois Urbana-Champaign. I build ML and LLM systems, test where they fail, and write the backend services around them. Before UIUC I spent two years as a software engineer at a startup and an AI company.</p>
+    <p class="lede">Looking for Summer 2027 internships in ML, LLM evaluation, and backend engineering.</p>
+    <div class="links">
+      <a href="mailto:sandeep.sath7@gmail.com">sandeep.sath7@gmail.com</a>
+      <a href="https://github.com/sandeepstele">GitHub</a>
+      <a href="https://linkedin.com/in/sandeepstele/">LinkedIn</a>
+      <a href="assets/Sandeep_Satheesh_Resume.pdf">Resume (PDF)</a>
+    </div>
+  </header>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <article>
+      <div class="row"><h3>Academic Assistant &amp; Grader, BADM 557</h3><span class="date">Sept 2026 to present</span></div>
+      <p class="org">UIUC, Gies College of Business</p>
+      <p>Grade coursework in business intelligence, data mining, and predictive modeling.</p>
+    </article>
+
+    <article>
+      <div class="row"><h3>Software Engineer L1</h3><span class="date">Sept 2025 to Aug 2026</span></div>
+      <p class="org">S2T AI, Singapore</p>
+      <ul>
+        <li>Built and deployed speech recognition, LLM tool calling, RAG, and structured extraction pipelines in Python and FastAPI, including CopilotKit assistants.</li>
+        <li>These ran across 20 microservices and 200+ APIs (about 40K requests a day), with Kafka and Celery pipelines ingesting about 100K data sources a day.</li>
+        <li>Monitored the services on Kubernetes with Prometheus and Grafana alerts, Elasticsearch and Kibana logs, and request tracing, at 99.8% reliability.</li>
+      </ul>
+    </article>
+
+    <article>
+      <div class="row"><h3>Founding Engineer</h3><span class="date">May 2024 to Aug 2025</span></div>
+      <p class="org"><a href="https://www.vesselmatch.com/">Vessel Match</a> (startup at Nirmaan, IIT Madras), Chennai</p>
+      <ul>
+        <li>Built backend APIs and RAG workflows that match vessels to cargo using public and private vessel tracking APIs, customer data, and LLM-based extraction and validation.</li>
+        <li>Cut matching time from hours of manual email and search to minutes, at 200+ vessels a day.</li>
+      </ul>
+    </article>
+
+    <article>
+      <div class="row"><h3>Teaching Assistant, Business Data Management</h3><span class="date">Jan 2024 to Sept 2025</span></div>
+      <p class="org">IIT Madras</p>
+      <p>Automated grading and dataset curation with Python and LLM scripts.</p>
+    </article>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <h2>Research</h2>
+
+    <article>
+      <div class="row"><h3>Does the Route Matter?</h3><span class="date">Fall 2026, ongoing</span></div>
+      <p class="org">UIUC CS 546 &middot; Primary contributor &middot; <a href="https://github.com/dhanushya08/546">Code</a></p>
+      <p>Tests whether an LLM reports a document less faithfully when it arrives through a tool call or retrieval instead of the prompt, especially when the document goes against the model's alignment. A pilot showed a large drop through tools, but several things changed at once, so the design changes one factor at a time.</p>
+      <p><span class="mine">What I built:</span> the Claude API and Vertex AI backends, the tool-injected condition that separates the tool channel from the model choosing to call it, open model runs on NCSA DeltaAI, and full runs on five models (over 56,000 judged answers). Early results suggest most of the pilot's drop comes from prompt wording, not the tool. The LLM judge is still being checked against human labels.</p>
+      <p class="stack">Python, Claude API, Vertex AI, vLLM, McNemar tests, bootstrap CIs, GEE</p>
+    </article>
+
+    <article>
+      <div class="row"><h3>Tool Abstention</h3><span class="date">Aug 2026</span></div>
+      <p class="org">Independent &middot; <a href="https://github.com/sandeepstele/tool-abstention">Code</a></p>
+      <p>Measures how manipulative MCP tool descriptions change LLM agents' tool calls. On a 760-item benchmark, unwarranted calls rose 6.6 to 10.3 points across 5 open models. LoRA fine-tuning a 7B model cut the attack rate from 12.2% to 0.6 to 3.1%, but lowered correct tool choice by 5 to 11 points. 247 tests, CI.</p>
+      <p class="stack">Python, MLX, LoRA, Qwen2.5, Hugging Face, Pydantic, statsmodels, pytest</p>
+    </article>
+
+    <article>
+      <div class="row"><h3>SafeDocument</h3><span class="date">Fall 2026</span></div>
+      <p class="org">UIUC CS 441 &middot; <a href="https://github.com/sandeepstele/cs441-project-safedocument">Code</a></p>
+      <p>A paragraph-level classifier that flags unreleased financial, legal, strategy, and deal information before documents are pasted into AI tools. Evaluated with a frozen test set, document-level bootstrap intervals, and shortcut probes. AP of 0.720 [0.636, 0.804] on 1,100 held-out paragraphs, but 35% false alarms on public SEC filings, which the in-domain test set did not show.</p>
+      <p class="stack">Python, scikit-learn, sentence-transformers, PyTorch, Pandas, Gradio, pytest</p>
+    </article>
+
+    <article>
+      <div class="row"><h3><a href="https://ieeexplore.ieee.org/document/10968009">Modelling Clinical and Radiographic Data for Early Detection and Prediction of Osteoarthritis</a></h3><span class="date">2024 to 2025</span></div>
+      <p class="org">IEEE CSNT 2025 &middot; Indian patent pending</p>
+      <p>Knee osteoarthritis detection and five-class severity grading from X-rays and clinical data, using EfficientNetB3 with transfer learning, XGBoost, and a fully connected network. 95.2% detection accuracy, 84% grading accuracy, 0.924 AUC.</p>
+    </article>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article>
+      <div class="row"><h3>Tripwire</h3><span class="date">Dec 2026</span></div>
+      <p class="org"><a href="https://github.com/sandeepstele/tripwire">Code</a></p>
+      <p>A C++17 tool that runs a command under ptrace (x86-64 and ARM64), logs file, process, network, and clock syscalls, and flags coding agents that tamper with tests. A second tool reads Nsight Systems traces to catch GPU timing cheats, such as work on untimed streams. Tested on an NVIDIA GH200 and on vLLM traces of Qwen2.5-7B (377K kernels) with no false violations. No false alarms across 87 honest agent runs on ImpossibleBench. 165 tests.</p>
+      <p class="stack">C++17, ptrace, CUDA, Nsight Systems, vLLM, SQLite, GoogleTest, CMake</p>
+    </article>
+
+    <article>
+      <div class="row"><h3>ReverserX</h3><span class="date">Aug 2026 to present</span></div>
+      <p class="org"><a href="https://github.com/sandeepstele/ReverserX">Code</a></p>
+      <p>A command-line platform for Android reverse engineering that chains static analysis, runtime instrumentation, network inspection, and native code analysis. Indexes 155K+ source files into 917K+ searchable chunks with checkpointing and failure recovery. On a 235 MB app with 20 DEX files, bounded queries return in 1.48 s. 232 tests at 85% coverage.</p>
+      <p class="stack">Python, Typer, Pydantic, JADX, Frida, ADB, SQLite, pytest</p>
+    </article>
+
+    <article>
+      <div class="row"><h3>GuruHeal</h3><span class="date">May 2025</span></div>
+      <p class="org"><a href="https://github.com/sandeepstele/guruheal">Code</a> &middot; <a href="https://v0-guruheal-presentation.vercel.app/">Demo</a></p>
+      <p>A healthcare assistant with a Next.js chat front end (streaming responses, conversation history, citations, auth), a FastAPI agent service on PostgreSQL (Supabase) with Redis caching, and a separate RAG service using GraphRAG, web retrieval, and tool calling in five languages.</p>
+      <p class="stack">Next.js, React, TypeScript, FastAPI, PostgreSQL, Supabase, Redis</p>
+    </article>
+
+    <article>
+      <div class="row"><h3>Agentic Automation Platform</h3><span class="date">Feb 2025</span></div>
+      <p class="org"><a href="https://github.com/sandeepstele/LLM-Automation-Agent">Code</a></p>
+      <p>Takes natural-language requests and picks tools for SQL, OCR, embeddings, web extraction, and file operations, with schema validation and containerized execution.</p>
+      <p class="stack">Python, FastAPI, PydanticAI, LangChain, LiteLLM, Docker</p>
+    </article>
+
+    <article>
+      <div class="row"><h3>Crime Analysis for Karnataka State Police</h3><span class="date">2024</span></div>
+      <p class="org">Datathon winner</p>
+      <p>A geospatial and time-series crime analysis system. Won the Karnataka State Police Datathon out of 30,000+ submissions, supported by Microsoft.</p>
+    </article>
+
+    <article>
+      <div class="row"><h3>Acoustic Pest Detection on a Microcontroller</h3><span class="date">2023</span></div>
+      <p>An audio classifier that recognizes pests from insect sounds, deployed on a Raspberry Pi Pico and running inference on the device.</p>
+      <p class="stack">Edge Impulse, TensorFlow Lite Micro, Raspberry Pi Pico</p>
+    </article>
+  </section>
+
+  <!-- OPEN SOURCE -->
+  <section id="open-source">
+    <h2>Open source</h2>
+    <article>
+      <h3><a href="https://github.com/NVIDIA/NemoClaw">NVIDIA NemoClaw</a></h3>
+      <p>Two TypeScript bug fixes adopted into main by NVIDIA maintainers with authorship credit: port allocation (<a href="https://github.com/NVIDIA/NemoClaw/pull/12763">#12763</a>) and failed-endpoint diagnostics (<a href="https://github.com/NVIDIA/NemoClaw/pull/12759">#12759</a>).</p>
+    </article>
+  </section>
+
+  <!-- COURSEWORK -->
+  <section id="coursework">
+    <h2>Coursework</h2>
+
+    <div class="courses">
+      <div>
+        <h3>UIUC, Fall 2026</h3>
+        <ul class="plain">
+          <li>CS 441 Applied Machine Learning</li>
+          <li>CS 546 Advanced Topics in NLP</li>
+          <li>CS 439 Wireless Networks</li>
+        </ul>
+      </div>
+      <div>
+        <h3>UIUC, Spring 2027 (planned)</h3>
+        <ul class="plain">
+          <li>CS 425 Distributed Systems</li>
+        </ul>
+      </div>
+      <div>
+        <h3>IIT Madras</h3>
+        <ul class="plain">
+          <li>Machine Learning Foundations, Techniques, and Practice</li>
+          <li>Deep Learning</li>
+          <li>AI: Search Methods for Problem Solving</li>
+          <li>Programming, Data Structures and Algorithms</li>
+          <li>Database Management Systems</li>
+          <li>Software Engineering</li>
+          <li>Software Testing</li>
+          <li>Modern Application Development I and II</li>
+          <li>Programming Concepts using Java</li>
+          <li>Tools in Data Science</li>
+          <li>Statistics and Mathematics for Data Science I and II</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Anna University</h3>
+        <ul class="plain">
+          <li>Signals and Systems</li>
+          <li>Discrete-Time Signal Processing</li>
+          <li>Microprocessors and Microcontrollers</li>
+          <li>IoT System Design</li>
+          <li>Wireless Sensor Networks</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, C++, SQL, Java, TypeScript, Bash, Embedded C, MATLAB</dd>
+      <dt>ML</dt><dd>PyTorch, scikit-learn, Pandas, NumPy, XGBoost, Hugging Face, MLX, sentence-transformers</dd>
+      <dt>LLMs</dt><dd>LoRA, SFT, DPO, RAG, tool calling, MCP, speech recognition, evaluation design</dd>
+      <dt>GPU</dt><dd>CUDA, Nsight Systems, vLLM</dd>
+      <dt>Backend</dt><dd>FastAPI, Kafka, Celery, Redis, PostgreSQL, MongoDB, Elasticsearch, SQLite</dd>
+      <dt>Infrastructure</dt><dd>Docker, Kubernetes, Prometheus, Grafana, GCP (Vertex AI)</dd>
+      <dt>Tools</dt><dd>Git, GitHub Actions, pytest, GoogleTest, CMake, Claude Code</dd>
+    </dl>
+  </section>
+
+  <!-- AWARDS & LEADERSHIP -->
+  <section id="awards">
+    <h2>Awards and leadership</h2>
+    <article>
+      <div class="row"><h3>Winner, Karnataka State Police Datathon</h3><span class="date">2024</span></div>
+      <p>Selected from 30,000+ submissions, supported by Microsoft.</p>
+    </article>
+    <article>
+      <div class="row"><h3>Paradox, IIT Madras</h3><span class="date">2025 to 2026</span></div>
+      <p>Secretary in 2025 and Steering Committee in 2026. Led 14 departments and 50+ events for 5,000+ attendees, including logistics, financial audits, and an INR 16M budget.</p>
+    </article>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2>Education</h2>
+    <article>
+      <div class="row"><h3>University of Illinois Urbana-Champaign</h3><span class="date">Aug 2026 to May 2028 (expected)</span></div>
+      <p class="org">Master of Computer Science</p>
+    </article>
+    <article>
+      <div class="row"><h3>Indian Institute of Technology Madras</h3><span class="date">July 2022 to Aug 2026</span></div>
+      <p class="org">B.Sc. in Programming and Data Science (concurrent degree) &middot; GPA 3.6/4.0</p>
+    </article>
+    <article>
+      <div class="row"><h3>Anna University</h3><span class="date">Oct 2021 to Apr 2025</span></div>
+      <p class="org">B.E. in Electronics and Communication Engineering &middot; GPA 3.73/4.0</p>
+    </article>
+  </section>
+
+  <footer>
+    <p><a href="mailto:sandeep.sath7@gmail.com">sandeep.sath7@gmail.com</a> &middot; <a href="https://github.com/sandeepstele">GitHub</a> &middot; <a href="https://linkedin.com/in/sandeepstele/">LinkedIn</a></p>
+    <p>Updated December 2026</p>
+  </footer>
+
+</main>
+</body>
+</html>
